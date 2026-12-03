@@ -53,6 +53,12 @@ Everything is configured as workspaces, so you can build and run everything usin
     - styles/ – `.css` files here.
   - index.html – template for the rendered html file.
   - package.json – defines `clear`, `lint`, `format`, `build` and `serve`.
+- **5-vite/** – the same React Doro on [Vite](https://vite.dev/ "Link to vite.dev"), which replaces Babel, webpack and their loaders. One `vite.config.ts` with the React plugin does what `configs/` did before; the page loads `index.ts` straight from `index.html` as a native module.
+  - index.html – the page itself, with `<script type="module">` pointing at `index.ts`.
+  - vite.config.ts – only the React plugin.
+  - tsconfig.json – the same as before, with `jsx` set to `react-jsx` and no emit, since Vite transpiles.
+  - eslint.config.js – the same rules as before.
+  - package.json – defines `dev`, `build`, `preview`, `lint` and `format`. Build type-checks with `tsc` and then runs `vite build`.
 - **7-app/** – to make this web-site into a self-sustaining app we need to add backend part and for that we'll need [Express](https://expressjs.com/en/starter/installing.html "Link to expressjs.com"). For this example there will be two apps `client` and `server` configured as separate packages but run from the workspace. For more info about the client-serve architecture in general check out this article: [MDN Client-Server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview "Link to developer.mozilla.org")
   - package.json – defines `clean` and `serve` targets for the entire app; `pnpm build` builds the `client` and `server` packages first.
   - client/ – front-end React application that was generated with Vite. Structure mostly the same as previous, just simplified.
