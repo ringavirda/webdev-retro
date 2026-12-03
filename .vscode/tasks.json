@@ -14,7 +14,7 @@
   "tasks": [
     {
       "label": "Build All",
-      "command": ["yarn build-all"],
+      "command": ["pnpm build"],
       "group": {
         "kind": "build",
         "isDefault": true

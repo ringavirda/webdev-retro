@@ -4,8 +4,8 @@
     "clean": "rimraf dist && mkdirp dist",
     "lint": "eslint --config configs/eslint.config.mjs --fix src index.ts",
     "format": "prettier --config configs/.prettierrc --write src index.*",
-    "build": "yarn lint && yarn format && webpack -c configs/webpack.config.cjs --mode production",
-    "serve": "yarn lint && yarn format && webpack serve -c configs/webpack.config.cjs"
+    "build": "pnpm lint && pnpm format && webpack -c configs/webpack.config.cjs --mode production",
+    "serve": "pnpm lint && pnpm format && webpack serve -c configs/webpack.config.cjs"
   },
   "dependencies": {
     "react": "^19.2.0",

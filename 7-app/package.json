@@ -1,16 +1,12 @@
 {
   "name": "doro-app",
-  "packageManager": "yarn@4.9.2",
-  "workspaces": [
-    "client",
-    "server"
-  ],
   "scripts": {
     "clean": "rimraf dist && mkdir dist",
-    "build": "yarn clean && yarn workspaces foreach -W -pt run build",
     "serve": "node dist/main.bundle.js"
   },
   "devDependencies": {
+    "doro-app-client": "workspace:*",
+    "doro-app-server": "workspace:*",
     "rimraf": "^6.0.1"
   }
 }

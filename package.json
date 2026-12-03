@@ -1,12 +1,10 @@
 {
   "name": "webdev-retro",
-  "packageManager": "yarn@4.9.2",
-  "workspaces": [
-    "[0-9]-*"
-  ],
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
   "scripts": {
     "clean-all": "rimraf **/dist --glob",
-    "build-all": "yarn workspaces foreach --all -pt run build"
+    "build": "pnpm -r build"
   },
   "devDependencies": {
     "rimraf": "^6.0.1"

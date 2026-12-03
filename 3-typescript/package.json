@@ -3,9 +3,9 @@
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "lint": "eslint --config configs/eslint.config.mjs --fix --quiet  src",
-    "format": "prettier --config configs/.prettierrc src",
-    "build": "yarn lint && yarn format && webpack -c configs/webpack.config.cjs --mode production",
-    "serve": "yarn lint && yarn format && webpack serve -c configs/webpack.config.cjs"
+    "format": "prettier --config configs/.prettierrc --write src",
+    "build": "pnpm lint && pnpm format && webpack -c configs/webpack.config.cjs --mode production",
+    "serve": "pnpm lint && pnpm format && webpack serve -c configs/webpack.config.cjs"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",

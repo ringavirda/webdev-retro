@@ -3,7 +3,7 @@
   "scripts": {
     "lint": "eslint --config configs/eslint.config.mjs --fix src",
     "format": "prettier --config configs/.prettierrc --write src",
-    "build": "yarn lint && yarn format && webpack -c configs/webpack.config.cjs && cpx assets/* ../dist/assets"
+    "build": "pnpm lint && pnpm format && webpack -c configs/webpack.config.cjs && cpx assets/* ../dist/assets"
   },
   "dependencies": {
     "express": "^5.1.0"

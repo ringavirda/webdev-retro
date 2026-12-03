@@ -6,15 +6,15 @@ Everything is configured as workspaces, so you can build and run everything usin
 
 |  Command   | Usage                                             | Description                                                                                                                                                                                                                                                      |
 | :--------: | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **clean**  | `yarn clean` <br />`yarn workspace [name] clean`  | Removes all build artefacts and recreates the `dist` folder for the workspace.                                                                                                                                                                                   |
-|  **lint**  | `yarn lint` <br />`yarn workspace [name] lint`    | Performs linting for main source files using `eslint` and fixes any issues if such are found. <br />Usually called together with the `build` command.                                                                                                            |
-| **format** | `yarn format`<br />`yarn workspace [name] format` | Uses `prettier` to reformat the code base of the project to the typical code standards. <br />Don't confise with `.editorconfig` which is read only by the code editor. Usually called together with the `build` command.                                      |
-| **build**  | `yarn build` `yarn workspace [name] build`        | Compiles/transforms/moves all necessary files to the `dist` directory using project's configured building tools.<br />Usually calls `wenbpack` under the hood and depends on `clean`,  `lint `and `format` commands.                                             |
-| **serve**  | `yarn serve`<br />`yarn workspace [name] serve`   | Starts up a test server for the given workspace.<br />Can be plain `http-server`, `webpack-dev-server` or `express` server.<br />Usually you will get a url in the output on the `localhost` that you can follow to see the rendered application in the browser. |
+| **clean**  | `pnpm clean` <br />`pnpm --filter [name] clean`  | Removes all build artefacts and recreates the `dist` folder for the workspace.                                                                                                                                                                                   |
+|  **lint**  | `pnpm lint` <br />`pnpm --filter [name] lint`    | Performs linting for main source files using `eslint` and fixes any issues if such are found. <br />Usually called together with the `build` command.                                                                                                            |
+| **format** | `pnpm format`<br />`pnpm --filter [name] format` | Uses `prettier` to reformat the code base of the project to the typical code standards. <br />Don't confise with `.editorconfig` which is read only by the code editor. Usually called together with the `build` command.                                      |
+| **build**  | `pnpm build` `pnpm --filter [name] build`        | Compiles/transforms/moves all necessary files to the `dist` directory using project's configured building tools.<br />Usually calls `wenbpack` under the hood and depends on `clean`,  `lint `and `format` commands.                                             |
+| **serve**  | `pnpm serve`<br />`pnpm --filter [name] serve`   | Starts up a test server for the given workspace.<br />Can be plain `http-server`, `webpack-dev-server` or `express` server.<br />Usually you will get a url in the output on the `localhost` that you can follow to see the rendered application in the browser. |
 
 ## Structure of the project
 
-- package.json – contains `build-all` and `clean-all` scripts that manage all packages in workspace.
+- package.json – contains `build` and `clean-all` scripts that manage all packages in workspace.
 - **0-basic/** – the most simplistic web-site example that consists only of `index.html`, `index.js` and `styles.css` files. Uses DOM to manipulate the HTML markup structure and display downloaded image. That's it.
   - src/ – all the source files for the project.
   - package.json – contatins definition for scripts `clear`, `build` and `serve`. Build here simply copies all the files from `src` to `dist`.
@@ -53,8 +53,8 @@ Everything is configured as workspaces, so you can build and run everything usin
     - styles/ – `.css` files here.
   - index.html – template for the rendered html file.
   - package.json – defines `clear`, `lint`, `format`, `build` and `serve`.
-- **5-app/** – to make this web-site into a self-sustaining app we need to add backend part and for that we'll need [Express](https://expressjs.com/en/starter/installing.html "Link to expressjs.com"). For this example there will be two apps `client` and `server` configured as separate packages but run from the workspace. For more info about the client-serve architecture in general check out this article: [MDN Client-Server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview "Link to developer.mozilla.org")
-  - package.json – defines `clean`, `build` and `serve` targets for the entire app.
+- **7-app/** – to make this web-site into a self-sustaining app we need to add backend part and for that we'll need [Express](https://expressjs.com/en/starter/installing.html "Link to expressjs.com"). For this example there will be two apps `client` and `server` configured as separate packages but run from the workspace. For more info about the client-serve architecture in general check out this article: [MDN Client-Server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview "Link to developer.mozilla.org")
+  - package.json – defines `clean` and `serve` targets for the entire app; `pnpm build` builds the `client` and `server` packages first.
   - client/ – front-end React application that was generated with Vite. Structure mostly the same as previous, just simplified.
     - src/ – all of the source files.
     - package.json – defines default Vite build scripts.

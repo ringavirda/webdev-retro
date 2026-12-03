@@ -2,7 +2,7 @@
   "name": "doro-transpiler",
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
-    "build": "yarn clean && babel src -d dist && cpx 'src/*.{html,css}' dist",
+    "build": "pnpm clean && babel src -d dist && cpx 'src/*.{html,css}' dist",
     "serve": "http-server dist -p 5000"
   },
   "devDependencies": {
