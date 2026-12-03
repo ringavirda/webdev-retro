@@ -3,10 +3,10 @@
   "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
-    "lint": "eslint --config configs/eslint.config.mjs --fix --quiet  src",
-    "format": "prettier --config configs/.prettierrc --write src",
-    "build": "pnpm lint && pnpm format && webpack -c configs/webpack.config.cjs --mode production",
-    "serve": "pnpm lint && pnpm format && webpack serve -c configs/webpack.config.cjs"
+    "lint": "eslint --fix --quiet src",
+    "format": "prettier --write src",
+    "build": "pnpm lint && pnpm format && webpack --mode production",
+    "serve": "pnpm lint && pnpm format && webpack serve"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",

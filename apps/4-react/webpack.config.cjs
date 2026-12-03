@@ -4,8 +4,8 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const path = require("path");
 
-const entryPath = path.resolve(__dirname, "..", "index.ts");
-const outputPath = path.resolve(__dirname, "..", "dist");
+const entryPath = path.resolve(__dirname, "src", "main.tsx");
+const outputPath = path.resolve(__dirname, "dist");
 
 module.exports = {
   mode: "development",
@@ -39,20 +39,7 @@ module.exports = {
     rules: [
       {
         test: /\.tsx?$/,
-        use: [
-          {
-            loader: "babel-loader",
-            options: {
-              configFile: path.resolve(__dirname, "babel.config.json"),
-            },
-          },
-          {
-            loader: "ts-loader",
-            options: {
-              configFile: path.resolve(__dirname, "tsconfig.json"),
-            },
-          },
-        ],
+        use: ["babel-loader", "ts-loader"],
       },
       {
         test: /\.css$/,
@@ -65,7 +52,7 @@ module.exports = {
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: "index.html",
+      template: "src/index.html",
     }),
     new MiniCssExtractPlugin({
       filename: "[name].bundle.css",
