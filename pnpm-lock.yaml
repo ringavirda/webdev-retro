@@ -170,7 +170,7 @@ importers:
         specifier: ^6.0.1
         version: 6.1.4
 
-  0-basic:
+  apps/0-basic:
     devDependencies:
       cpx:
         specifier: ^1.5.0
@@ -185,7 +185,7 @@ importers:
         specifier: ^6.0.1
         version: 6.1.4
 
-  1-transpiler:
+  apps/1-transpiler:
     devDependencies:
       '@babel/cli':
         specifier: ^7.28.3
@@ -209,7 +209,7 @@ importers:
         specifier: ^6.0.1
         version: 6.1.4
 
-  2-bundler:
+  apps/2-bundler:
     devDependencies:
       '@babel/cli':
         specifier: ^7.28.3
@@ -251,7 +251,7 @@ importers:
         specifier: ^5.2.2
         version: 5.2.7(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@6.0.1)(webpack@5.113.0)
 
-  3-typescript:
+  apps/3-typescript:
     devDependencies:
       '@babel/cli':
         specifier: ^7.28.3
@@ -311,7 +311,7 @@ importers:
         specifier: ^5.2.2
         version: 5.2.7(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@6.0.1)(webpack@5.113.0)
 
-  4-react:
+  apps/4-react:
     dependencies:
       react:
         specifier: ^19.2.0
@@ -387,7 +387,7 @@ importers:
         specifier: ^5.2.2
         version: 5.2.7(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(webpack-cli@6.0.1)(webpack@5.113.0)
 
-  5-vite:
+  apps/5-vite:
     dependencies:
       react:
         specifier: ^19.2.0
@@ -424,19 +424,7 @@ importers:
         specifier: ^7.1.7
         version: 7.3.8(@types/node@24.19.4)(terser@5.51.4)
 
-  7-app:
-    devDependencies:
-      doro-app-client:
-        specifier: workspace:*
-        version: link:client
-      doro-app-server:
-        specifier: workspace:*
-        version: link:server
-      rimraf:
-        specifier: ^6.0.1
-        version: 6.1.4
-
-  7-app/client:
+  apps/7-client:
     dependencies:
       react:
         specifier: ^19.1.1
@@ -482,57 +470,39 @@ importers:
         specifier: ^7.1.7
         version: 7.3.8(@types/node@24.19.4)(terser@5.51.4)
 
-  7-app/server:
+  apps/7-server:
     dependencies:
       express:
         specifier: ^5.1.0
         version: 5.3.0(supports-color@8.1.1)
     devDependencies:
-      '@babel/cli':
-        specifier: ^7.28.3
-        version: 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))
-      '@babel/core':
-        specifier: ^7.28.4
-        version: 7.29.17(supports-color@8.1.1)
-      '@babel/preset-env':
-        specifier: ^7.28.3
-        version: 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@eslint/js':
         specifier: ^9.38.0
         version: 9.39.5
       '@types/express':
         specifier: ^5.0.3
         version: 5.0.6
-      babel-loader:
-        specifier: ^10.0.0
-        version: 10.1.1(@babel/core@7.29.17(supports-color@8.1.1))(webpack@5.113.0)
-      cpx:
-        specifier: ^1.5.0
-        version: 1.5.0(supports-color@8.1.1)
+      '@types/node':
+        specifier: ^24.6.0
+        version: 24.19.4
+      '@webdev-retro/client':
+        specifier: workspace:*
+        version: link:../7-client
       eslint:
         specifier: ^9.38.0
         version: 9.39.5(supports-color@8.1.1)
       prettier:
         specifier: ^3.6.2
         version: 3.10.1
-      ts-loader:
-        specifier: ^9.5.4
-        version: 9.6.2(loader-utils@2.0.4)(typescript@5.9.3)(webpack@5.113.0)
+      rimraf:
+        specifier: ^6.0.1
+        version: 6.1.4
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
       typescript-eslint:
         specifier: ^8.46.1
         version: 8.74.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
-      webpack:
-        specifier: ^5.102.1
-        version: 5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(postcss@8.5.34)(webpack-cli@6.0.1)
-      webpack-cli:
-        specifier: ^6.0.1
-        version: 6.0.1(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      webpack-node-externals:
-        specifier: ^3.0.0
-        version: 3.0.0
 
 packages:
 
@@ -4200,10 +4170,6 @@ packages:
   webpack-merge@6.0.1:
     resolution: {integrity: sha512-hXXvrjtx2PLYx4qruKl+kyRSLc52V+cCvMxRjmKwoA+CBbbF5GfIBtR6kCvl0fYGqTUPKB+1ktVmTHqMOzgCBg==}
     engines: {node: '>=18.0.0'}
-
-  webpack-node-externals@3.0.0:
-    resolution: {integrity: sha512-LnL6Z3GGDPht/AigwRh2dvL9PQPFQ8skEpVrWZXLWBYmqcaojHNN0onvHzie6rq7EWKrrBfPYqNEzTJgiwEQDQ==}
-    engines: {node: '>=6'}
 
   webpack-sources@3.7.1:
     resolution: {integrity: sha512-mcxs7A2LsEdwsNqQburqS4QHPR2Ca3NGplUakn6J5GPQvnVZ4oD4IM4FJcT3f8AVN2e2EsjuIVxKj4rorHvyuQ==}
@@ -8298,8 +8264,6 @@ snapshots:
       clone-deep: 4.0.1
       flat: 5.0.2
       wildcard: 2.0.1
-
-  webpack-node-externals@3.0.0: {}
 
   webpack-sources@3.7.1: {}
 

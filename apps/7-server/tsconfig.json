@@ -4,6 +4,8 @@
     "moduleResolution": "nodenext",
     "target": "esnext",
     "lib": ["ESNext"],
+    "outDir": "dist",
+    "rootDir": "src",
     "sourceMap": true,
 
     "noImplicitOverride": true,
@@ -13,6 +15,6 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["../src/**/*"],
-  "exclude": ["../node_modules"]
+  "include": ["src"],
+  "exclude": ["node_modules"]
 }

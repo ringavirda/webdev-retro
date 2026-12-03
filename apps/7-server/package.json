@@ -1,29 +1,26 @@
 {
   "name": "@webdev-retro/server",
   "private": true,
+  "type": "module",
   "scripts": {
-    "lint": "eslint --config configs/eslint.config.mjs --fix src",
-    "format": "prettier --config configs/.prettierrc --write src",
-    "build": "pnpm lint && pnpm format && webpack -c configs/webpack.config.cjs && cpx assets/* ../dist/assets"
+    "clean": "rimraf dist",
+    "lint": "eslint --fix src",
+    "format": "prettier --write src",
+    "build": "pnpm lint && pnpm format && tsc",
+    "serve": "node dist/server.js"
   },
   "dependencies": {
     "express": "^5.1.0"
   },
   "devDependencies": {
-    "@babel/cli": "^7.28.3",
-    "@babel/core": "^7.28.4",
-    "@babel/preset-env": "^7.28.3",
     "@eslint/js": "^9.38.0",
     "@types/express": "^5.0.3",
-    "babel-loader": "^10.0.0",
-    "cpx": "^1.5.0",
+    "@types/node": "^24.6.0",
+    "@webdev-retro/client": "workspace:*",
     "eslint": "^9.38.0",
     "prettier": "^3.6.2",
-    "ts-loader": "^9.5.4",
+    "rimraf": "^6.0.1",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.1",
-    "webpack": "^5.102.1",
-    "webpack-cli": "^6.0.1",
-    "webpack-node-externals": "^3.0.0"
+    "typescript-eslint": "^8.46.1"
   }
 }
