@@ -1,5 +1,6 @@
 {
-  "name": "doro-react",
+  "name": "@webdev-retro/react",
+  "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "lint": "eslint --config configs/eslint.config.mjs --fix src index.ts",

@@ -1,5 +1,6 @@
 {
-  "name": "doro-bundler",
+  "name": "@webdev-retro/bundler",
+  "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "build": "webpack --mode production",

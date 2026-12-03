@@ -1,5 +1,6 @@
 {
-  "name": "doro-transpiler",
+  "name": "@webdev-retro/transpiler",
+  "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "build": "pnpm clean && babel src -d dist && cpx 'src/*.{html,css}' dist",

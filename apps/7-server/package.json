@@ -1,5 +1,6 @@
 {
-  "name": "doro-app-server",
+  "name": "@webdev-retro/server",
+  "private": true,
   "scripts": {
     "lint": "eslint --config configs/eslint.config.mjs --fix src",
     "format": "prettier --config configs/.prettierrc --write src",

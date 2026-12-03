@@ -1,5 +1,6 @@
 {
-  "name": "doro-typescript",
+  "name": "@webdev-retro/typescript",
+  "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "lint": "eslint --config configs/eslint.config.mjs --fix --quiet  src",

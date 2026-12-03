@@ -1,5 +1,6 @@
 {
-  "name": "doro-basic",
+  "name": "@webdev-retro/basic",
+  "private": true,
   "scripts": {
     "clean": "rimraf dist && mkdirp dist",
     "build": "pnpm clean && cpx 'src/*.{html,js,css}' dist",

@@ -1,5 +1,5 @@
 {
-  "name": "doro-vite",
+  "name": "@webdev-retro/vite",
   "private": true,
   "type": "module",
   "scripts": {
