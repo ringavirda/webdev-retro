@@ -1,4 +1,4 @@
-const doroUrl = "http://localhost:5000/api/doro";
+const doroUrl = "/api/doro";
 type DoroCache = {
   blob: Blob | null;
   blobUrl: string;

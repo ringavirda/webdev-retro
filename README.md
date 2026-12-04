@@ -58,12 +58,13 @@ Everything is configured as a pnpm workspace with one package per stage in `apps
   - tsconfig.json - the same as before, with `jsx` set to `react-jsx` and no emit, since Vite transpiles.
   - eslint.config.js - the same rules as before.
   - src/ - all the source files, the entry point is `main.tsx`.
-  - package.json - defines `dev`, `build`, `preview`, `lint` and `format`. Build type-checks with `tsc` and then runs `vite build`.
+  - package.json - defines `dev`, `build`, `preview`, `lint` and `format`. Build type-checks with `tsc` and then runs `vite build --base=./`, so `dist/index.html` loads its assets by relative paths and opens from any folder (Live Server included).
 - **apps/7-client/** (`@webdev-retro/client`) and **apps/7-server/** (`@webdev-retro/server`) - to make this web-site into a self-sustaining app we need to add backend part and for that we'll need [Express](https://expressjs.com/en/starter/installing.html "Link to expressjs.com"). For this example there are two apps `client` and `server` configured as separate packages but run from the workspace. For more info about the client-server architecture in general check out this article: [MDN Client-Server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview "Link to developer.mozilla.org")
   - 7-client/ - front-end React application that was generated with Vite. Structure mostly the same as previous, just simplified.
     - src/ - all of the source files.
     - package.json - defines default Vite build scripts. Build renders the app into `dist`.
-    - vite.config.ts - default Vite config file.
+    - vite.config.ts - the Vite config: relative asset paths, and in `pnpm dev` a proxy that sends `/api` to the server on port 5000.
+    - The client calls the relative `/api/doro`, so it works only next to its server: open http://localhost:5000 after `pnpm --filter @webdev-retro/server serve`, or run the server and `pnpm --filter @webdev-retro/client dev` together.
   - 7-server/ - back-end Express application that serves the built front-end to the user as static files and has endpoints for the status message and the image.
     - assets/ - static files that get loaded using back-end go here.
     - src/ - all of the source files as `.ts`, with `.js` extensions in the relative imports as Node's ESM requires.
